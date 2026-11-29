@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudySprint — Turn any reading into a 15-minute study sprint</title>
+    <meta
+      name="description"
+      content="Paste any reading and StudySprint builds a 15-minute study sprint — summary, flashcards, quiz and a timed plan — using AI that runs 100% locally in your browser. No API key, no account, works offline."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="logo">⚡ StudySprint</div>
+        <h1>Turn any reading into a <span class="accent">15-minute study sprint</span>.</h1>
+        <p class="tagline">
+          Paste a chapter, article or lecture notes. StudySprint extracts the key sentences,
+          builds flashcards, generates a quiz and plans your sprint — instantly.
+        </p>
+        <div class="badges">
+          <span class="badge">🧠 Local AI — TextRank NLP</span>
+          <span class="badge">🔒 Your text never leaves this device</span>
+          <span class="badge">✈️ Works offline · No API key · No account</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" id="input-section">
+        <h2>1 · Your reading</h2>
+        <textarea
+          id="input-text"
+          rows="10"
+          placeholder="Paste your study text here — a textbook section, an article, your lecture notes… (about 150+ words works best)"
+        ></textarea>
+        <div class="input-row">
+          <button id="btn-sample" class="btn btn-ghost" type="button">Load sample text</button>
+          <span id="input-stats" class="muted">0 words</span>
+          <button id="btn-build" class="btn btn-primary" type="button">⚡ Build my sprint</button>
+        </div>
+        <p id="input-error" class="error" hidden></p>
+      </section>
+
+      <div id="results" hidden>
+        <section class="card" id="plan-section">
+          <div class="card-head">
+            <h2>2 · Your 15-minute sprint plan</h2>
+            <div class="timer">
+              <span id="timer-display">15:00</span>
+              <button id="btn-timer" class="btn btn-small" type="button">Start timer</button>
+              <button id="btn-timer-reset" class="btn btn-small btn-ghost" type="button">Reset</button>
+            </div>
+          </div>
+          <ol id="plan-list" class="plan-list"></ol>
+          <p id="plan-progress" class="muted"></p>
+        </section>
+
+        <section class="card" id="summary-section">
+          <h2>3 · Key-sentences summary</h2>
+          <p class="muted small">
+            Ranked by a TextRank graph over your text — the bar shows how central each sentence is.
+          </p>
+          <ol id="summary-list" class="summary-list"></ol>
+          <div id="keyword-row" class="keyword-row"></div>
+        </section>
+
+        <section class="card" id="cards-section">
+          <h2>4 · Flashcards</h2>
+          <div class="flashcard-stage">
+            <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="Flashcard, activate to flip">
+              <div class="flashcard-face flashcard-front">
+                <div class="flashcard-label">TERM</div>
+                <div id="flashcard-term" class="flashcard-term"></div>
+                <div class="flashcard-hint">Click to reveal the definition</div>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div class="flashcard-label">DEFINITION</div>
+                <div id="flashcard-def" class="flashcard-def"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-controls">
+            <button id="btn-card-prev" class="btn btn-ghost" type="button">← Prev</button>
+            <span id="card-counter" class="muted"></span>
+            <button id="btn-card-flip" class="btn" type="button">Flip</button>
+            <button id="btn-card-next" class="btn btn-ghost" type="button">Next →</button>
+          </div>
+        </section>
+
+        <section class="card" id="quiz-section">
+          <div class="card-head">
+            <h2>5 · Quick quiz</h2>
+            <span id="quiz-score" class="quiz-score">Score: 0 / 0</span>
+          </div>
+          <p class="muted small">Fill in the blank with the key term from your text. Instant feedback, no pressure.</p>
+          <div id="quiz-list"></div>
+          <button id="btn-quiz-reset" class="btn btn-ghost" type="button">Reset quiz</button>
+        </section>
+      </div>
+
+      <section class="card" id="how-section">
+        <h2>How the local AI works</h2>
+        <div class="how-grid">
+          <div>
+            <h3>📄 TextRank summary</h3>
+            <p>Sentences become nodes in a graph, linked by shared vocabulary. PageRank finds the
+            most central sentences — the ones your text keeps coming back to.</p>
+          </div>
+          <div>
+            <h3>🃏 Term extraction</h3>
+            <p>Definition patterns (“X is …”, “X refers to …”) plus word-frequency statistics pull
+            out the key terms and turn them into flashcards.</p>
+          </div>
+          <div>
+            <h3>❓ Cloze quiz</h3>
+            <p>The most important keyword is blanked out of the most important sentences.
+            Distractors come from the other key terms of the same text, so every option is plausible.</p>
+          </div>
+          <div>
+            <h3>🔒 Responsible by design</h3>
+            <p>All processing happens on your device. Nothing is uploaded, tracked or stored —
+            paste exam prep, personal notes, anything. The algorithms are deterministic and
+            inspectable: you can always see <em>why</em> a sentence was picked.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>StudySprint — built for SLAY HACKS 2026 · MIT License · Runs 100% in your browser</p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
